@@ -10,4 +10,14 @@ gateprobe init
 gateprobe doctor
 gateprobe discover
 gateprobe run
+gateprobe gui
 ```
+
+## GUI
+
+Run `gateprobe gui` to open the local desktop UI. The GUI can:
+
+- add, edit, and delete gateway entries
+- save `gateprobe.yaml` and local secrets in `.env`
+- run doctor, discover, and full probe tests
+- show live logs, summary rows, and detailed JSON results

@@ -11,6 +11,7 @@ from gateprobe.core.config import ConfigError, DEFAULT_CONFIG_PATH, load_config
 from gateprobe.core.render import render_discovery, render_doctor, render_run
 from gateprobe.core.runner import GateProbeService, results_to_json
 from gateprobe.core.templates import CONFIG_TEMPLATE, ENV_TEMPLATE
+from gateprobe.gui import launch_gui
 
 app = typer.Typer(help="Probe local AI API gateways from your terminal.")
 console = Console()
@@ -60,6 +61,13 @@ def init(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
     console.print(f"Wrote [bold]{config_path}[/bold] and [bold]{env_path}[/bold].")
+
+
+@app.command()
+def gui(
+    config_path: Path = typer.Option(DEFAULT_CONFIG_PATH, "--config", help="Config YAML path."),
+) -> None:
+    launch_gui(config_path=config_path)
 
 
 @app.command()

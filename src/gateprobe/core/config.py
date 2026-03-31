@@ -86,8 +86,8 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH, env_path: Path | None =
     default_values = DefaultsConfig()
     default_prompts = PromptsConfig()
 
-    if not isinstance(gateways_data, list) or not gateways_data:
-        raise ConfigError("Config must include at least one gateway.")
+    if not isinstance(gateways_data, list):
+        raise ConfigError("Config gateways must be a list.")
 
     defaults = DefaultsConfig(
         timeout=float(defaults_data.get("timeout", default_values.timeout)),
